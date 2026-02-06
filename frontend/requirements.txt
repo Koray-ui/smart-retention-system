@@ -1,0 +1,9 @@
+# --- UI Framework ---
+streamlit
+
+# --- HTTP Client (API ile konuşmak için) ---
+requests
+
+# --- Data Manipulation ---
+# Frontend kodunda "import pandas" var, bu yüzden ekliyoruz
+pandas

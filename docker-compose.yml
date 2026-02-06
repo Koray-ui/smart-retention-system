@@ -1,0 +1,24 @@
+# docker-compose.yml
+services:
+  backend:
+    build: ./backend
+    container_name: churn_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Konteynerin host'a erişmesi için
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434 # Backend kodunda bu değişkeni kullanacağız
+
+  frontend:
+    build: ./frontend
+    container_name: churn_frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    environment:
+      # Docker içinde backend'e servis ismiyle ulaşırız
+      - API_URL=http://backend:8000

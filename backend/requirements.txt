@@ -1,0 +1,25 @@
+# --- API & Server ---
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+
+# --- Authentication ---
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+
+# --- Machine Learning & Data ---
+pandas
+scikit-learn
+xgboost
+joblib
+kaggle
+
+# --- LLM (GenAI) ---
+langchain
+langchain-ollama
+langchain-community
+
+# --- Utilities ---
+pydantic

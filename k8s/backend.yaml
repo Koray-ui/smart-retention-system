@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 1 # Kaç tane backend çalışsın?
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: smart-retention-system-backend:v8
+        imagePullPolicy: Never # İmajı internetten değil, lokalden al
+        ports:
+        - containerPort: 8000
+        env:
+        - name: OLLAMA_HOST
+          # value: "http://host.minikube.internal:11434" # Minikube'un host erişimi
+          value: "http://172.24.42.148:11434"
+        - name: SECRET_KEY
+          value: "cok_gizli_super_key_buraya"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+  type: ClusterIP # Sadece cluster içinden erişilebilir
